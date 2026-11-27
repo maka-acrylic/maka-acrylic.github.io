@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maka-acrylic.github.io/maka-website/sitemap.xml
