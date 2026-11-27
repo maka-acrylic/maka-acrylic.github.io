@@ -4,15 +4,30 @@
 <title>ماكا | حلول الأكريليك</title>
 <meta name="description" content="ماكا للحلول الأكريليك: تصنيع علب ودروع واستندات وأباجورات ومنتجات دعائية للشركات.">
 <link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><div class="wrap">
+<button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="sideMenu"><span></span><span></span><span></span></button>
+<div class="overlay" id="overlay"></div>
+<nav class="side-menu" id="sideMenu" aria-label="القائمة الرئيسية">
+<button class="close-btn" id="closeBtn" aria-label="إغلاق">&times;</button>
+<ul>
+<li><a href="#top">الرئيسية</a></li>
+<li><a href="#products">منتجاتنا</a></li>
+<li><a href="#about">من نحن</a></li>
+<li><a href="#contact">تواصل معنا</a></li>
+<!-- البنود اللي عليها data-soon بتفتح صورة "قريبًا". لتفعيل بند: شيل data-soon من الرابط وضيف القسم بنفس الـ id -->
+<li><a href="#works" data-soon>أعمالنا</a></li>
+<li><a href="#shop" data-soon>المتجر</a></li>
+<li><a href="#blog" data-soon>المدونة</a></li>
+</ul></nav>
+<div class="soon" id="soon" hidden><button class="close-btn" id="soonClose" aria-label="إغلاق">&times;</button><img src="assets/coming-soon.jpg" alt="قريبًا - Coming soon"></div>
+<header class="hero" id="top"><div class="wrap">
 <img src="assets/logo.png" alt="ماكا - Acrylic Solutions">
 <h1>نصنّع الأكريليك بالتصميم اللي يناسبك</h1>
 <p>ماكا شركة متخصصة في تصنيع منتجات الأكريليك حسب الطلب، من الفكرة للمنتج النهائي.</p>
 <a class="btn" href="#contact">تواصل معنا</a></div></header>
-<section class="about"><div class="wrap"><h2>نبذة عن الشركة</h2>
+<section class="about" id="about"><div class="wrap"><h2>نبذة عن الشركة</h2>
 <p>ماكا للحلول الأكريليك بتصنّع منتجات أكريليك بأشكال ومقاسات وألوان حسب طلب العميل: للأفراد، وللشركات والمطاعم والكافيهات. [نبذة الشركة النهائية وسنة التأسيس هتتكتب بعد ما تراجعها.]</p>
 <div class="stats"><div><b>+٣٠</b>منتج مختلف</div><div><b>١٠٠٪</b>تصميم حسب الطلب</div><div><b>كل الألوان</b>متوفرة</div></div></div></section>
-<section><div class="wrap"><h2>منتجاتنا</h2><div class="grid">
+<section id="products"><div class="wrap"><h2>منتجاتنا</h2><div class="grid">
 <img src="assets/box.jpg" alt="صندوق أكريليك بقفل" loading="lazy">
 <img src="assets/menu.jpg" alt="ستاند منيو تفاعلي" loading="lazy">
 <img src="assets/plaque.jpg" alt="تذكار أكريليك شفاف" loading="lazy">
@@ -27,4 +42,16 @@
 <p>ابعتلنا فكرتك وهنرد عليك.</p>
 <a class="btn" href="https://wa.me/">واتساب [الرقم هيتحط]</a>
 <p style="margin-top:14px">صفحاتنا: [روابط الصفحات هتتحط]</p></div></section>
-<footer>© ماكا - Acrylic Solutions</footer></body></html>
+<footer>© ماكا - Acrylic Solutions</footer>
+<script>
+(function(){
+var b=document.getElementById('menuBtn'),m=document.getElementById('sideMenu'),o=document.getElementById('overlay'),c=document.getElementById('closeBtn');
+function set(open){m.classList.toggle('open',open);o.classList.toggle('show',open);b.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';}
+b.onclick=function(){set(true)};c.onclick=o.onclick=function(){set(false)};
+var s=document.getElementById('soon');
+function soon(v){s.hidden=!v;}
+m.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;if(a.hasAttribute('data-soon')){e.preventDefault();set(false);soon(true);}else set(false)});
+document.getElementById('soonClose').onclick=s.onclick=function(){soon(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);soon(false)}});
+})();
+</script></body></html>
