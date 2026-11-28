@@ -113,3 +113,10 @@ html[data-theme="dark"] .side-menu .menu-socs .soc{color:var(--orange);border-bo
 .side-menu .menu-socs .soc{display:flex;align-items:center;justify-content:center;width:36px;height:36px}
 .side-menu .menu-socs{gap:6px}
 @media(max-width:360px){.tag{font-size:27px}}
+
+/* شكل الأيقونات: مربعات مدوّرة */
+.soc{border-radius:14px;background:rgba(248,163,15,.12)}
+.contact .socs{gap:8px}
+.contact .soc{width:42px;height:42px;border-radius:13px}
+.side-menu .menu-socs .soc{border-radius:11px;width:34px;height:34px}
+.soc svg{flex:none}
