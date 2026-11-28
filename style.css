@@ -120,3 +120,17 @@ html[data-theme="dark"] .side-menu .menu-socs .soc{color:var(--orange);border-bo
 .contact .soc{width:42px;height:42px;border-radius:13px}
 .side-menu .menu-socs .soc{border-radius:11px;width:34px;height:34px}
 .soc svg{flex:none}
+/* سلايدر الصور */
+.slider{margin-top:14px;position:relative}
+.sl-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-slide{flex:0 0 100%;scroll-snap-align:center}
+.sl-slide img{width:100%;display:block}
+.sl-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.sl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#c9c4b8;cursor:pointer;transition:background .2s,transform .2s}
+.sl-dots button.on{background:var(--orange);transform:scale(1.25)}
+html[data-theme="dark"] .sl-track{box-shadow:0 6px 20px rgba(0,0,0,.5)}
+html[data-theme="dark"] .sl-dots button{background:#4a4036}
+html[data-theme="dark"] .sl-dots button.on{background:var(--orange)}
+@media(min-width:601px){.slider{max-width:520px;margin:18px auto 0}}
+.sl-dots button.sm{transform:scale(.6)}
