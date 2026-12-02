@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/logo-dark.png
 
 Sitemap: https://maka-acrylic.github.io/sitemap.xml
